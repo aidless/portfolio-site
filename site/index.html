@@ -39,8 +39,10 @@
             也把边界写成<span class="underline">证据</span>。
           </h1>
           <p class="hero-lede reveal delay-2">
-            三条求职证据线，不是 68 个仓库的功能清单：
-            一条讲平台工程，一条讲评测与审计，一条讲真实用户产品。
+            三条求职证据线，不是 179 个仓库的功能清单：
+            一条讲平台工程，一条讲评测与审计，一条讲真实用户产品；
+            2026 年 12 月全量审计后按采用度分档，62 个仓有全新环境字面复跑证据，
+            其中两个工具已分发到 PyPI 在售。
             每个入口都能看到输入、输出、失败路径，以及它<strong>不证明什么</strong>。
           </p>
           <div class="hero-actions reveal delay-3">
@@ -50,7 +52,7 @@
         </div>
 
         <aside class="hero-ticket reveal delay-2" aria-label="作品集摘要">
-          <p class="ticket-label">AUDIT CARD / 2026-10-27</p>
+          <p class="ticket-label">AUDIT CARD / 2026-12-11</p>
           <dl>
             <div>
               <dt>旗舰证据线</dt>
@@ -71,7 +73,8 @@
           </dl>
           <p class="ticket-note">
             “消费级”只对 study-buddy 使用。真实用户验证尚未开始，
-            页面不会把合成 Demo 写成留存或增长。
+            页面不会把合成 Demo 写成留存或增长。已分发证据见下方补充节：
+            mcp-guard 被公开清单合并收录，双工具 PyPI 在售 0.5.0。
           </p>
         </aside>
       </div>
@@ -298,11 +301,51 @@
       </div>
     </section>
 
+    <section class="supplement reveal" aria-labelledby="dist-mcp-title">
+      <div class="supplement-index">+</div>
+      <div>
+        <p class="eyebrow">DISTRIBUTION / 已分发</p>
+        <h2 id="dist-mcp-title">mcp-guard：被陌生人用上的扫描器</h2>
+      </div>
+      <p>
+        MCP 配置安全扫描：工具描述投毒、安装脚本、权限放行与密钥落盘。
+        PyPI 在售版本 <strong>mcp-guard-scan 0.5.0</strong>；2026-12-10 被 TensorBlock
+        公开清单（awesome-mcp-servers）合并收录进 security 章节——全仓首个非作者物证。
+        全新 venv 实测 <strong>276 passed</strong>，
+        <code>mcp-guard scan --format text</code> 对本机配置打出人话报告并给修复建议。
+      </p>
+      <div class="supplement-links">
+        <a href="https://pypi.org/project/mcp-guard-scan/" target="_blank" rel="noreferrer">PyPI ↗</a>
+        <a href="https://github.com/TensorBlock/awesome-mcp-servers/blob/main/docs/security.md" target="_blank" rel="noreferrer">收录页 ↗</a>
+        <a href="https://github.com/aidless/mcp-guard" target="_blank" rel="noreferrer">源码 ↗</a>
+        <span>边界：清单合并收录不等于下载量或留存；下载仍是突发形，不冒充持续采用。</span>
+      </div>
+    </section>
+
+    <section class="supplement reveal" aria-labelledby="dist-ttft-title">
+      <div class="supplement-index">+</div>
+      <div>
+        <p class="eyebrow">DISTRIBUTION / 已分发</p>
+        <h2 id="dist-ttft-title">ttftkit：一条命令量延迟</h2>
+      </div>
+      <p>
+        LLM 首 token 延迟（TTFT）测量与门禁：流式计时、百分位统计、预算闸门。
+        PyPI 在售版本 <strong>ttftkit 0.5.0</strong>，<code>ttftkit demo</code> 离线一条命令
+        跑完计时与门禁全流程（桩延迟全程标注）；另有 GitHub Action 入口。
+        全新 venv 实测 <strong>302 passed</strong>。
+      </p>
+      <div class="supplement-links">
+        <a href="https://pypi.org/project/ttftkit/" target="_blank" rel="noreferrer">PyPI ↗</a>
+        <a href="https://github.com/aidless/ttftkit" target="_blank" rel="noreferrer">源码 ↗</a>
+        <span>边界：demo 用进程内假端点证明管线，不证明真实端点延迟分布；Action 本地模拟通过，Marketplace 实跑未测。</span>
+      </div>
+    </section>
+
     <section class="section ledger-section" id="ledger">
       <div class="section-heading reveal">
         <p class="eyebrow">EVIDENCE LEDGER / 证据账本</p>
         <h2>数字从哪里来，失败在哪里，<br>一眼能追到。</h2>
-        <p class="section-note">本次本地核验时间：2026-10-27。公开站的状态与本地新改动分开表述。</p>
+        <p class="section-note">旗舰三线核验于 2026-10-27；分发证据（mcp-guard / ttftkit）核验于 2026-12-11（PyPI 在售版本 + 全新 venv 实测）。公开站的状态与本地新改动分开表述。</p>
       </div>
 
       <div class="ledger reveal" role="table" aria-label="项目证据账本">
@@ -335,6 +378,18 @@
           <span role="cell" data-label="已运行">Pytest + --offline 复测</span>
           <span role="cell" class="pass" data-label="结果">6 passed · 10/12</span>
           <span role="cell" data-label="不能推出">真实 embedding、在线生成质量、30+ 题泛化</span>
+        </div>
+        <div class="ledger-row" role="row">
+          <strong role="cell">mcp-guard</strong>
+          <span role="cell" data-label="已运行">PyPI 全新 venv + 文本审计 + 离线基准</span>
+          <span role="cell" class="pass" data-label="结果">276 passed · PyPI 0.5.0 · 清单已收录</span>
+          <span role="cell" data-label="不能推出">持续下载采用、真实用户留存</span>
+        </div>
+        <div class="ledger-row" role="row">
+          <strong role="cell">ttftkit</strong>
+          <span role="cell" data-label="已运行">PyPI 全新 venv + demo + Action 本地模拟</span>
+          <span role="cell" class="pass" data-label="结果">302 passed · PyPI 0.5.0</span>
+          <span role="cell" data-label="不能推出">真实端点延迟分布、Marketplace 实跑</span>
         </div>
       </div>
 
@@ -394,8 +449,8 @@
       </div>
       <div class="qa-list">
         <details class="reveal">
-          <summary>为什么 68 个仓库只保留 3 条旗舰线？</summary>
-          <p>面试官不是在数仓库，而是在判断能否把问题、工程、证据和边界讲闭环。68 个半成品会把主线稀释；其余仓库改为研究背景和技术广度。</p>
+          <summary>为什么 179 个仓库只保留 3 条旗舰线？</summary>
+          <p>面试官不是在数仓库，而是在判断能否把问题、工程、证据和边界讲闭环。2026 年 12 月对 179 个候选仓做过全量审计与采用度分档（62 个仓有全新环境复跑证据），半成品堆量只会把主线稀释；其余仓库改为研究背景和技术广度。</p>
         </details>
         <details class="reveal">
           <summary>哪个项目最能代表你？</summary>
@@ -424,7 +479,7 @@
 
   <footer>
     <p><strong>AI Systems Portfolio</strong> · 零依赖静态页 · 无 CDN、无追踪脚本</p>
-    <p>Updated 2026-10-27 · Public deployments and local acceptance are labeled separately.</p>
+    <p>Updated 2026-12-11 · Public deployments and local acceptance are labeled separately.</p>
     <a href="#top">回到顶部 ↑</a>
   </footer>
 </body>
