@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/aidless/portfolio-site/actions/workflows/pages.yml/badge.svg)](https://github.com/aidless/portfolio-site/actions/workflows/pages.yml)
 
-**在线地址**：https://aidless.github.io/portfolio-site/ （GitHub Pages，2026-11-10 实测 HTTP 200）
+**在线地址**：https://aidless.github.io/portfolio-site/ （GitHub Pages，2026-12-11 实测 HTTP 200，新版 commit `71dea67`）
 
 ![站点截图](docs/screenshot.png)
 
