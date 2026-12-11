@@ -1465,3 +1465,23 @@ footer a:focus-visible {
     transform: none !important;
   }
 }
+
+/* 求职联系卡片（2026-12-11） */
+.contact-card {
+  margin-top: 28px;
+  padding: 20px 22px;
+  border: 1px solid var(--line, #e2ded2);
+  border-left: 5px solid var(--rust, #8a3b2a);
+  border-radius: 8px;
+  background: var(--card, #fff);
+}
+.contact-card .eyebrow { margin: 0 0 6px; }
+.contact-card p { margin: 6px 0; }
+.contact-card a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.contact-note { color: var(--dim, #666); font-size: 13px; }
+@media (max-width: 600px) {
+  .contact-card { padding: 16px; }
+}
+@media print {
+  .contact-card { border-left-color: #000; }
+}

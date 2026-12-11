@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>刘泽文 · 简历 · LLM 评测与可靠性工程师</title>
+<meta name="description" content="刘泽文（Liu Zewen）简历：LLM 评测与可靠性工程，评测器审计、可复现研究工具链、Agent 工程与线上 Demo。">
+<style>
+:root{--ink:#1a1a2e;--paper:#f7f6f1;--card:#fff;--line:#e2ded2;--dim:#666;--accent:#8a3b2a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,"Segoe UI",Roboto,"Noto Sans SC",sans-serif}
+main{max-width:860px;margin:0 auto;background:var(--card);padding:44px 52px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+header{border-bottom:2px solid var(--ink);padding-bottom:18px}
+h1{font-size:30px;margin:0 0 4px;letter-spacing:.02em}
+.role{font-size:16px;font-weight:600;color:var(--accent)}
+.meta{color:var(--dim);font-size:13px;margin-top:8px}
+.meta a{color:var(--ink)}
+h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin:30px 0 10px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+p{margin:6px 0}
+ul{margin:6px 0 0;padding-left:20px}
+li{margin:4px 0}
+.job{margin:14px 0 0}
+.job h3{font-size:15px;margin:0}
+.job .when{color:var(--dim);font-size:12px;letter-spacing:.04em}
+.kv{font-size:13px;color:var(--dim)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:1px 9px;font-size:12px;margin:2px 4px 2px 0;color:#444}
+footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}
+a{color:var(--ink)}
+@media (max-width:600px){main{padding:26px 20px;border:0}}
+@media print{body{background:#fff}main{max-width:none;border:0;padding:0}a{color:inherit;text-decoration:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>刘泽文 · Liu Zewen</h1>
+  <p class="role">LLM 评测与可靠性工程师 · LLM Evaluation &amp; Reliability</p>
+  <p class="meta">
+    期望：大模型评测工程师 / LLM Evaluation Engineer · 北京 / 上海 / 杭州 / 远程（济南可谈） · 到岗：立即<br>
+    <a href="mailto:17353895263@163.com">17353895263@163.com</a> ·
+    <a href="https://github.com/aidless" target="_blank" rel="noreferrer">github.com/aidless</a> ·
+    在线 Demo：<a href="https://wanxiangapp.xyz/llmlab/">wanxiangapp.xyz/llmlab</a> ·
+    PyPI：<a href="https://pypi.org/project/tmaudit/" target="_blank" rel="noreferrer">tmaudit</a>
+  </p>
+</header>
+
+<h2>个人简介</h2>
+<p>我做的事一句话：<strong>判断一个评测结论到底能不能信，并且把判断过程做成可复算的代码</strong>。
+10 篇独著预印本已上 arXiv，主线是评测器偏好耦合与校准；实践中拒绝过两个公开榜单
+（AlpacaEval 2.0 的 805/805 重复计分；ChaosNLI 榜首低于自身标签噪音地板）。
+105 个公开仓库、33 个带 mutation-control 门禁，每个数字都能从一次干净 checkout 重算——不能重算的直接标注。</p>
+
+<h2>核心项目</h2>
+
+<div class="job">
+  <h3>LLM 评测器审计：label matcher 如何系统性改变评测结论</h3>
+  <p class="when">2026.07 – 至今 · 个人研究 · TMLR 格式完成稿（未提交） · github.com/aidless/paper4-anon</p>
+  <ul>
+    <li>合并 <strong>n=1062</strong> 样本量化 label matcher 影响：<strong>92 处判决翻转（flip rate 8.66%，Wilson 95% CI 7.1–10.5%）</strong>；典型 xloose 层准确率 0.417 → guarded 0.750，ECE（10-bin）0.477 → 0.143。</li>
+    <li>提出 adjudication + guard 修复方案与 judge 校准启门标准（<strong>FNR&lt;0.15 且 FPR&lt;0.10，未达门限一律 HOLD</strong>）。</li>
+    <li>证据链 SHA-256 密封，任何 checkout 可复算；结论标注适用范围，不外推成通用结论。</li>
+  </ul>
+</div>
+
+<div class="job">
+  <h3>arx：拒绝写不可证声明的研究循环</h3>
+  <p class="when">2026.10 – 至今 · 开源 · 374 tests 通过 · github.com/aidless/arx</p>
+  <ul>
+    <li>四道拒绝门（actor-disjointness / common denominator / multi-generator / power-bounded），统计门不过则<strong>拒绝产出结论</strong>；α 花费函数控制家庭错误率。</li>
+    <li>ChaosNLI 实测三榜：READABLE ×1 / UNREADABLE ×2，两次拒绝中榜首均低于自身标签噪音地板；同一榜单仅换标签生产者，判决从 +0.0423 翻转为 −0.0770。</li>
+    <li>审计 AlpacaEval 2.0：五个公开评测器中两个为同一次运行的重复计分（判决一致性 805/805）。</li>
+  </ul>
+</div>
+
+<div class="job">
+  <h3>可复现研究工具链与评测工程化</h3>
+  <p class="when">2026.07 – 至今 · 105 个开源项目，33 个 mutation-gated · github.com/aidless/tmaudit</p>
+  <ul>
+    <li><strong>tmaudit</strong>（PyPI 在架）：TMLR 投稿自审计规则包 C1–C10 + 插件 API，<strong>264 passed / 3 skipped</strong>，14/14 故障注入回归捕获。</li>
+    <li><strong>llm-lab 线上 Demo</strong>（wanxiangapp.xyz/llmlab）：真调 API 的评测工作台，SQLite sha256 哈希链审计 + /metrics，nginx 反代 + 限流 + systemd 守护。</li>
+    <li>33 个仓的 CI 带 mutation-control 门：回归先写能红的复现再修到绿；评测报告由脚本自验（不可复算即判 STALE）。</li>
+  </ul>
+</div>
+
+<div class="job">
+  <h3>Agent 工程双交付：评测门禁 agent-evalkit + vLLM 服务基准卡</h3>
+  <p class="when">2026.11 · 36 题 × 2 后端 · 全部数字可离线重算 · github.com/aidless/agent-evalkit</p>
+  <ul>
+    <li>36 题工具调用评测集（24 基础 + 12 对抗/多步）+ 确定性评分 + fail-closed 回放门禁；逐事件 JSONL trace，失败归因固定优先级，可零网络回放。</li>
+    <li>跨后端实测抓出 2 个 harness 真 bug；网关 ×6 0.9722±0.0248 vs 本机 ×5 0.9722±0.0000——同分数区间、两种稳定性画像只有 trace 能拆开；本地全量评测 ¥0.0051。</li>
+    <li>vLLM 基准卡（RTX 3060 6GB）：并发 1/4/16 吞吐 20.0 / 71.7 / 261.4 tok/s，TTFT p99 212 / 481 / 1796 ms；CUDA graph 吞吐 ×2.1–4.0，代价 KV cache 15,232→8,304 tokens。</li>
+  </ul>
+</div>
+
+<div class="job">
+  <h3>Agent 记忆-遗忘机制统计实验（预注册）</h3>
+  <p class="when">2026.08 – 2026.10 · 6 臂 × 6 seed × 12 场景（N=72）</p>
+  <ul>
+    <li>去除协商机制 → 成功率 0.569 vs 0.903（McNemar b=24/c=0，p_Holm&lt;0.001），mem_hit 0.864 vs 0.965（p_Holm&lt;0.001）；去除遗忘机制在本任务集无可测效应，判 inconclusive。</li>
+    <li>统计纪律：任务级 exact McNemar、数据集级 Wilcoxon+CLES、Holm 校正、逐 seed 重算、sha256 证据清单。</li>
+  </ul>
+</div>
+
+<h2>能力标签</h2>
+<p>
+  <span class="tag">LLM 评测 / Evals</span><span class="tag">评测器校准（FNR/FPR）</span>
+  <span class="tag">可复现实验</span><span class="tag">统计检验（McNemar / Wilcoxon / Holm）</span>
+  <span class="tag">Agent 工程</span><span class="tag">fail-closed 门禁</span>
+  <span class="tag">Python / pytest / CI</span><span class="tag">QLoRA / Qwen3-4B</span>
+  <span class="tag">nginx / systemd / 线上部署</span>
+</p>
+
+<h2>公开产物</h2>
+<ul>
+  <li>GitHub：<a href="https://github.com/aidless" target="_blank" rel="noreferrer">github.com/aidless</a>（179 个候选仓全量审计，72 个有全新环境复跑证据）</li>
+  <li>线上 Demo：<a href="https://wanxiangapp.xyz/llmlab/">llm-lab</a> · 站点状态：<a href="https://wanxiangapp.xyz/status/">wanxiangapp.xyz/status</a></li>
+  <li>作品集：<a href="./">aidless.github.io/portfolio-site</a> · PyPI：<a href="https://pypi.org/project/tmaudit/" target="_blank" rel="noreferrer">tmaudit</a></li>
+</ul>
+
+<footer>
+  <p>本页零 JavaScript；浏览器「打印 → 另存为 PDF」可导出，或直接下载 <a href="resume.pdf">resume.pdf</a>。</p>
+  <p>数字均来自可复算的落盘证据，未验证项已在作品集中显式标注。</p>
+</footer>
+</main>
+</body>
+</html>
