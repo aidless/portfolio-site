@@ -1,6 +1,6 @@
 # AI 应用工程作品集
 
-> **English TL;DR**: A zero-dependency static portfolio site presenting three flagship evidence lines (agent-platform, llm-lab, study-buddy) with explicit boundaries. Its site contract checker validates cards, evidence numbers, local assets, zero JavaScript/CDN and the 5/5 offline PASS markers; the embedded llm-lab evidence is an offline demo, not a model-quality claim.
+> **English TL;DR**: A zero-dependency static portfolio site presenting six Agent Reliability flagship repositories (agent-harness, auditable-llm-eval, mcp-guard, tmaudit, eval-verdict-rules, judge-anchor), each with one recomputable number and an explicit boundary; three earlier evidence lines remain below the fold under "More experiments". Its site contract checker validates cards, evidence numbers, local assets, zero JavaScript/CDN and the 5/5 offline PASS markers; the embedded llm-lab evidence is an offline demo, not a model-quality claim.
 
 [![CI](https://github.com/aidless/portfolio-site/actions/workflows/pages.yml/badge.svg)](https://github.com/aidless/portfolio-site/actions/workflows/pages.yml)
 
@@ -11,15 +11,20 @@
 
 ![站点截图](docs/screenshot.png)
 
-*截图：2026-11-10 本地 `python3 -m http.server 8020 -d site` 后 Chrome headless 1280×3200 实截（首屏 + agent-platform 卡 + llm-lab 报告节）。页面淡入动画未在 headless 中完全触发，成图偏浅，属如实状态。*
+*截图：2026-12-12 本地 `python3 -m http.server 8020 -d site` 后 Chrome headless 1280×2400 实截（新首屏：六旗舰卡）。页面淡入动画未在 headless 中完全触发，成图偏浅，属如实状态。*
 
-这是一个零依赖静态作品集，用三条旗舰证据线说明 AI 应用工程能力：
+这是一个零依赖静态作品集，用六个旗舰仓库（Agent 可靠性主线）说明 AI 应用工程能力——每个数字都有一条复算命令：
 
-| 证据线 | 证明什么 | 不证明什么 |
+| 旗舰仓库 | 证明什么（可复算数字） | 不证明什么 |
 |---|---|---|
-| [agent-platform](https://github.com/aidless/agent-platform) | 网关、工具沙箱、记忆压缩、可观测与端到端失败分类 | 真实客服流量、真实 LLM 可用率、生产 SLO |
-| [llm-lab](https://github.com/aidless/llm-lab) | 评测编排、输出验证、成本记录与哈希链审计可重放 | 模型质量、榜单名次、生产可靠性 |
-| [study-buddy](https://github.com/aidless/study-buddy) | 移动端首次路径、任务状态持久化与明确的隐私选项 | 真实用户留存、消费级通过、云端稳定性 |
+| [agent-harness](https://github.com/aidless/agent-harness) | 运行时与计量：129 passed；bench 记录缓存命中，burn 为可选实验开关 | burn 已验证省 token（默认关，任务分数未测） |
+| [auditable-llm-eval](https://github.com/aidless/auditable-llm-eval) | 输出审计：32-point deception gap（`python3 demo.py` 复算） | 模型质量、榜单名次 |
+| [mcp-guard](https://github.com/aidless/mcp-guard) | 工具面安全：PyPI 0.7.6 在售，310 passed | 持续下载采用、真实用户留存 |
+| [tmaudit](https://github.com/aidless/tmaudit) | 论文审计：272 passed · C1–C11（含正文/表格数字一致性） | 论文必过审 |
+| [eval-verdict-rules](https://github.com/aidless/eval-verdict-rules) | 判决复算：selftest 38 passed，ci_check 10/10 fixtures | 生产部署结论 |
+| [judge-anchor](https://github.com/aidless/judge-anchor) | 裁判校准：锚点 TPR 1.0 / FPR 0.0（n=20），8 passed | 大样本外推；agreement 即正确 |
+
+早期证据线 [agent-platform](https://github.com/aidless/agent-platform)、[llm-lab](https://github.com/aidless/llm-lab)、[study-buddy](https://github.com/aidless/study-buddy) 保留在页面“更多实验”区，数字与边界不变，不再占首屏。
 
 rag-qa 作为技术补充，展示混合检索、强制引用、证据不足拒答和离线复测。
 
@@ -31,7 +36,7 @@ rag-qa 作为技术补充，展示混合检索、强制引用、证据不足拒�
 | 对照对象 | 现实基础 | 本作品集的差异 |
 |---|---|---|
 | 只放 Demo 链接的典型作品集 | 常见 GitHub Pages 静态站 | 每条证据线都带"证明什么/不证明什么"边界声明 + fail-closed 检查器 |
-| 只放测试数 / badge 的 README | 常见项目 README | 证据数字（16/16、391 passed、10/12）可由 `tools/check_site.py` 在本树复算 |
+| 只放测试数 / badge 的 README | 常见项目 README | 证据数字（129 passed、32-point、272 passed、16/16、391 passed、10/12）可由 `tools/check_site.py` 在本树校验、各自仓库复跑 |
 | 未标注合成 Demo 的评测展示 | 常见评测页 | 所有合成 Demo、离线 Provider、小样本评测与未验证项都在页面主动标注 |
 | 声称生产可用的作品集 | 常见求职作品集 | study-buddy 真实用户 0、48h 回访 0/0 如实标注，不声称生产可用 |
 

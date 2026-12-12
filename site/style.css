@@ -1485,3 +1485,55 @@ footer a:focus-visible {
 @media print {
   .contact-card { border-left-color: #000; }
 }
+
+/* Six-flagship reliability grid (2026-12-12 mainline change). */
+.flagship-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+}
+.flagship-card {
+  /* override the two-column .project rail layout: compact cards are single-column */
+  display: block;
+  margin-top: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--paper-soft);
+  padding: 1.4rem 1.5rem;
+}
+.flagship-role {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+  margin: 0 0 0.4rem;
+}
+.flagship-card h3 {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  margin: 0 0 0.5rem;
+}
+.flagship-claim { margin: 0 0 0.8rem; }
+.flagship-number {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.12rem;
+  color: var(--teal);
+  margin: 0 0 0.5rem;
+}
+.flagship-boundary {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  margin: 0 0 0.8rem;
+}
+.flagship-cmd { margin: 0 0 0.8rem; overflow-wrap: anywhere; }
+.flagship-card > * { max-width: 100%; }
+.flagship-cmd code {
+  font-family: var(--mono);
+  background: var(--paper-deep);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+}
+@media (max-width: 600px) {
+  .flagship-grid { grid-template-columns: 1fr; }
+}
