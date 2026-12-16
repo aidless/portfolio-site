@@ -136,7 +136,7 @@
           <h3>mcp-guard</h3>
           <p class="flagship-claim">MCP 配置安全扫描：工具描述投毒、安装脚本、权限放行与密钥落盘；
           已被公开清单合并收录，PyPI 在售。</p>
-          <p class="flagship-number">PyPI 0.7.9 · 392/485 · 327 passed</p>
+          <p class="flagship-number">PyPI 0.8.0 · 392/485 · 332 passed</p>
           <p class="flagship-boundary">边界：收录与在售不等于下载采用；下载仍是突发形。</p>
           <p class="flagship-cmd"><code>pip install mcp-guard-scan</code></p>
           <div class="project-links">
@@ -410,9 +410,11 @@
       </div>
       <p>
         LLM 首 token 延迟（TTFT）测量与门禁：流式计时、百分位统计、预算闸门。
-        PyPI 在售版本 <strong>ttftkit 0.5.0</strong>，<code>ttftkit demo</code> 离线一条命令
+        PyPI 在售版本 <strong>ttftkit 0.6.0</strong>，<code>ttftkit demo</code> 离线一条命令
         跑完计时与门禁全流程（桩延迟全程标注）；另有 GitHub Action 入口。
-        全新 venv 实测 <strong>302 passed</strong>。
+        0.6.0 新增开环负载（<code>--arrival-rate</code> 泊松到达）：同一串行桩端点上
+        闭环 TTFT p95 406ms、开环 1644ms——差额全是闭环测不出的排队。
+        全新 venv 实测 <strong>321 passed</strong>。
       </p>
       <div class="supplement-links">
         <a href="https://pypi.org/project/ttftkit/" target="_blank" rel="noreferrer">PyPI ↗</a>
@@ -425,7 +427,7 @@
       <div class="section-heading reveal">
         <p class="eyebrow">EVIDENCE LEDGER / 证据账本</p>
         <h2>数字从哪里来，失败在哪里，<br>一眼能追到。</h2>
-        <p class="section-note">六旗舰数字核验于 2026-12-12（各自仓库的测试套件与复算命令）；旧三线数字核验于 2026-10-27；ttftkit 分发证据核验于 2026-12-11。公开站状态与本地新改动分开表述。</p>
+        <p class="section-note">六旗舰数字核验于 2026-12-12（各自仓库的测试套件与复算命令），mcp-guard/ttftkit 分发数字更新核验于 2026-12-16；旧三线数字核验于 2026-10-27；ttftkit 分发证据核验于 2026-12-11。公开站状态与本地新改动分开表述。</p>
       </div>
 
       <div class="ledger reveal" role="table" aria-label="项目证据账本">
@@ -492,13 +494,13 @@
         <div class="ledger-row" role="row">
           <strong role="cell">mcp-guard</strong>
           <span role="cell" data-label="已运行">PyPI 全新 venv + 文本审计 + 离线基准</span>
-          <span role="cell" class="pass" data-label="结果">327 passed · PyPI 0.7.9 · MCPTox 392/485</span>
+          <span role="cell" class="pass" data-label="结果">332 passed · PyPI 0.8.0 · MCPTox 392/485 · 真实语料 249 工具 0 误报</span>
           <span role="cell" data-label="不能推出">持续下载采用、真实用户留存</span>
         </div>
         <div class="ledger-row" role="row">
           <strong role="cell">ttftkit</strong>
           <span role="cell" data-label="已运行">PyPI 全新 venv + demo + Action 本地模拟</span>
-          <span role="cell" class="pass" data-label="结果">302 passed · PyPI 0.5.0</span>
+          <span role="cell" class="pass" data-label="结果">321 passed · PyPI 0.6.0 · 开环 TTFT 对照 406ms vs 1644ms</span>
           <span role="cell" data-label="不能推出">真实端点延迟分布、Marketplace 实跑</span>
         </div>
       </div>
