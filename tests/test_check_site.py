@@ -6,7 +6,7 @@ this zero-dependency static site, so the tests simply exercise it as-is and
 assert that the static contract holds.
 
 They are honest: the assertions mirror exactly what ``tools/check_site.py``
-declares (3 flagship cards, zero JS/CDN, llm-lab evidence). No synthetic
+declares (6 flagship cards + 3 archived cards, zero JS/CDN, llm-lab evidence). No synthetic
 fixtures, no mocked resources — the real ``site/`` files are used.
 """
 
