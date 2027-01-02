@@ -11,7 +11,6 @@ Offline `make check` does not run this tool.
 from __future__ import annotations
 
 import json
-import os
 import sys
 import urllib.error
 import urllib.request
@@ -24,18 +23,11 @@ sys.path.insert(0, str(ROOT / "tools"))
 import check_provenance  # noqa: E402
 
 
-def _token() -> str | None:
-    return os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-
-
 def fetch_text(url: str, timeout: float = 30.0) -> str:
     headers = {
         "User-Agent": "portfolio-site-evidence-refresh",
         "Accept": "application/vnd.github+json",
     }
-    token = _token()
-    if token and "api.github.com" in url:
-        headers["Authorization"] = f"Bearer {token}"
     request = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(request, timeout=timeout) as response:
         return response.read().decode("utf-8")

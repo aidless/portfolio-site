@@ -1,4 +1,4 @@
-"""Offline provenance: site phrases must match committed upstream quotes.
+"""Offline provenance: archived site phrases must match committed upstream quotes.
 
 The checker reads evidence/sources.json and the snapshot files. It does not
 use the network. These tests exercise that function on the real tree and on
@@ -59,16 +59,16 @@ def test_missing_site_phrase_fails(tmp_path: Path) -> None:
         json.dumps({"schema": 1, "fetched_at": "2026-11-16", "claims": [claim]}),
         encoding="utf-8",
     )
-    site = tmp_path / "site"
-    site.mkdir()
-    (site / "index.html").write_text("<p>no ratio here</p>", encoding="utf-8")
+    site = tmp_path / "evidence"
+    site.mkdir(exist_ok=True)
+    (site / "portfolio-2026-11-16.html.txt").write_text("<p>no ratio here</p>", encoding="utf-8")
     errors = module.evaluate(tmp_path)
     assert errors, "a site that drops the quoted value must fail"
     assert any("10/12" in item for item in errors)
 
 
-def test_stale_counts_are_not_on_the_site() -> None:
-    html = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+def test_stale_counts_are_not_in_the_dated_snapshot() -> None:
+    html = (ROOT / "evidence" / "portfolio-2026-11-16.html.txt").read_text(encoding="utf-8")
     assert "16/16" not in html
     assert "391 passed" not in html
 

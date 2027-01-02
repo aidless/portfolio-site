@@ -1,6 +1,10 @@
+# 2026-11-16 存档核查范围
+
+以下为当时的检查记录。文中的页面、截图和开放 PR 均指当时版本。当前发布目录仍为 `site/`，存档核对使用 `evidence/portfolio-2026-11-16.html.txt`。
+
 # FAILURE_MODES
 
-`make check` proves the site matches the committed snapshots. It does not prove the upstream repositories re-ran those tests today, and it does not prove this portfolio is grade A.
+`make check` checks whether the archived site matches the committed snapshots. It does not prove the upstream repositories re-ran those tests today, and it does not prove this portfolio is grade A.
 
 ## 摘录会过期
 

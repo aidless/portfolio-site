@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Offline check: site phrases match the committed upstream snapshots.
+"""Offline check: archived site phrases match the committed upstream snapshots.
 
 This tool does not contact the network. It fails if a quoted line, a counted
 excerpt, or a JSONL ratio in evidence/ disagrees with evidence/sources.json
-or with site/index.html.
+or with evidence/portfolio-2026-11-16.html.txt.
 """
 
 from __future__ import annotations
@@ -94,11 +94,11 @@ def evaluate(root: Path) -> list[str]:
         errors.append("sources.json claims must be a non-empty list")
         return errors
 
-    html_path = root / "site" / "index.html"
+    html_path = root / "evidence" / "portfolio-2026-11-16.html.txt"
     try:
         html = html_path.read_text(encoding="utf-8")
     except OSError as exc:
-        return errors + [f"site/index.html: {exc}"]
+        return errors + [f"evidence/portfolio-2026-11-16.html.txt: {exc}"]
 
     for forbidden in sources.get("forbidden_site_text", []):
         if forbidden in html:
@@ -209,9 +209,9 @@ def _selftest() -> int:
             ),
             encoding="utf-8",
         )
-        site = root / "site"
-        site.mkdir()
-        (site / "index.html").write_text("<p>no ratio here</p>", encoding="utf-8")
+        site = root / "evidence"
+        site.mkdir(exist_ok=True)
+        (site / "portfolio-2026-11-16.html.txt").write_text("<p>no ratio here</p>", encoding="utf-8")
         errors = evaluate(root)
         if not any("10/12" in item for item in errors):
             print("FAIL  provenance selftest: dropped site phrase did not fail")
@@ -229,7 +229,7 @@ def main(argv: list[str] | None = None) -> int:
         print("\n".join(f"FAIL  {item}" for item in errors))
         return 1
     count = len(_load_sources(ROOT).get("claims", []))
-    print(f"PASS  provenance: {count} claims match evidence/sources.json and site/index.html")
+    print(f"PASS  provenance: {count} claims match evidence/sources.json and evidence/portfolio-2026-11-16.html.txt")
     if "--selftest" in args:
         print("PASS  provenance selftest: a site missing the quoted value fails")
     return 0

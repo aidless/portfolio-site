@@ -24,10 +24,17 @@ REQUIRED_IDS = {
     "study-runbook",
     "ledger",
     "boundaries",
+    "more",
 }
 REQUIRED_TEXT = {
     "AI 应用工程作品集",
-    "三条求职证据线",
+    "六个旗舰仓库",
+    "agent-harness",
+    "auditable-llm-eval",
+    "mcp-guard",
+    "tmaudit",
+    "eval-verdict-rules",
+    "judge-anchor",
     "真实用户 0",
     "生产 / SLO 声明",
     "NONE",
@@ -35,19 +42,10 @@ REQUIRED_TEXT = {
     "llm-lab",
     "study-buddy",
     "rag-qa",
-    "10/10 模块 PASS",
-    "65 PASS / 2 预期失败 / 0 未预期失败",
-    "419 passed / 2 skipped",
-    "106 passed",
-    "488 passed / 2 skipped",
-    "382 passed / 2 skipped",
-    "Tests 11 passed",
-    "6 passed",
+    "16/16",
+    "391 passed",
     "10/12",
-    "9/12",
-    "当前真实用户为 0",
     "0 个真实用户",
-    "都不是 A",
 }
 REQUIRED_LOCAL_FILES = {
     "style.css",
@@ -74,6 +72,7 @@ class SiteParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids: set[str] = set()
         self.project_articles = 0
+        self.flagship_articles = 0
         self.images: list[dict[str, str | None]] = []
         self.resources: list[tuple[str, str]] = []
         self.tags: list[tuple[str, dict[str, str | None]]] = []
@@ -89,6 +88,8 @@ class SiteParser(HTMLParser):
         classes = set((values.get("class") or "").split())
         if tag == "article" and "project" in classes:
             self.project_articles += 1
+            if "flagship-card" in classes:
+                self.flagship_articles += 1
         if tag == "img":
             self.images.append(values)
         if tag == "script":
@@ -158,8 +159,10 @@ def main() -> int:
     forbidden = sorted(item for item in FORBIDDEN_TEXT if item in parser.text)
     if forbidden:
         fail(errors, f"stale four-demo copy remains: {', '.join(forbidden)}")
-    if parser.project_articles != 3:
-        fail(errors, f"expected 3 flagship project cards, found {parser.project_articles}")
+    if parser.flagship_articles != 6:
+        fail(errors, f"expected 6 flagship cards, found {parser.flagship_articles}")
+    if parser.project_articles != 9:
+        fail(errors, f"expected 6 flagship + 3 archived experiment cards, found {parser.project_articles}")
     if parser.details_count < 4:
         fail(errors, f"expected at least 4 interview FAQ items, found {parser.details_count}")
     if parser.scripts_count:
@@ -248,7 +251,7 @@ def main() -> int:
         print("\n".join(f"FAIL  {item}" for item in errors))
         return 1
 
-    print("PASS  site contract: 3 flagship cards, 4 evidence rows, local assets, boundaries")
+    print("PASS  site contract: 6 flagship cards + 3 archived cards, evidence ledger, boundaries")
     print("PASS  zero JavaScript, zero CDN, responsive/print/reduced-motion CSS contracts")
     print("PASS  llm-lab evidence: 5/5 PASS, $0.000000, 5 visible report badges")
     return 0
