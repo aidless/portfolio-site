@@ -1428,6 +1428,7 @@ footer a:focus-visible {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
@@ -1536,4 +1537,32 @@ footer a:focus-visible {
 }
 @media (max-width: 600px) {
   .flagship-grid { grid-template-columns: 1fr; }
+}
+
+/* A keyboard-accessible, script-free walkthrough. */
+.walkthrough {
+  border-bottom: 1px solid var(--line-strong);
+  padding: 1.1rem 0;
+}
+.walkthrough h2 { font: 600 1.25rem var(--serif); color: var(--teal); }
+.walkthrough p { max-width: 75ch; line-height: 1.8; }
+.walkthrough pre {
+  background: var(--ink);
+  color: var(--paper-soft);
+  padding: 1.25rem;
+  font: 0.85rem/1.8 var(--mono);
+  overflow-x: auto;
+  border-left: 4px solid var(--rust);
+}
+.walkthrough, .read-strip, .flagship-card { scroll-margin-top: 6rem; }
+.flagship-card:target { outline: 3px solid var(--teal); outline-offset: 3px; }
+.flagship-card { min-width: 0; overflow-wrap: anywhere; }
+.flagship-card .flagship-cmd code { white-space: normal; }
+.read-strip a { text-underline-offset: 0.28em; }
+.hero-main h1 { line-height: 1.18; }
+.hero-ticket dd { font-size: clamp(1.15rem, 1.6vw, 1.7rem); }
+@media (max-width: 760px) {
+  .flagship-grid { grid-template-columns: minmax(0, 1fr); }
+  .walkthrough pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .hero-main h1 { font-size: clamp(2.2rem, 9vw, 3.8rem); }
 }

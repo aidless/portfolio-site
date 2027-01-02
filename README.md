@@ -1,6 +1,6 @@
 # AI 应用工程作品集
 
-> **English TL;DR**: A zero-dependency static portfolio site presenting six Agent Reliability flagship repositories (agent-harness, auditable-llm-eval, mcp-guard, tmaudit, eval-verdict-rules, judge-anchor), each with one recomputable number and an explicit boundary; three earlier evidence lines remain below the fold under "More experiments". Its site contract checker validates cards, evidence numbers, local assets, zero JavaScript/CDN and the 5/5 offline PASS markers; the embedded llm-lab evidence is an offline demo, not a model-quality claim.
+> **English TL;DR**: A zero-dependency static portfolio site presenting six Agent Reliability flagship repositories (agent-harness, auditable-llm-eval, mcp-guard, tmaudit, eval-gate, judge-anchor), each with one recomputable number and an explicit boundary; three earlier evidence lines remain below the fold under "More experiments". Its site contract checker validates cards, evidence numbers, local assets, zero JavaScript/CDN and the 5/5 offline PASS markers; the embedded llm-lab evidence is an offline demo, not a model-quality claim.
 
 [![CI](https://github.com/aidless/portfolio-site/actions/workflows/pages.yml/badge.svg)](https://github.com/aidless/portfolio-site/actions/workflows/pages.yml)
 
@@ -17,11 +17,11 @@
 
 | 旗舰仓库 | 证明什么（可复算数字） | 不证明什么 |
 |---|---|---|
-| [agent-harness](https://github.com/aidless/agent-harness) | 运行时与计量：129 passed；bench 记录缓存命中，burn 为可选实验开关 | burn 已验证省 token（默认关，任务分数未测） |
+| [agent-harness](https://github.com/aidless/agent-harness) | 3 次工具调用，独立运行 3 项测试 | 真实模型修复能力 |
 | [auditable-llm-eval](https://github.com/aidless/auditable-llm-eval) | 输出审计：32-point deception gap（`python3 demo.py` 复算） | 模型质量、榜单名次 |
-| [mcp-guard](https://github.com/aidless/mcp-guard) | 工具面安全：PyPI 0.7.6 在售，310 passed | 持续下载采用、真实用户留存 |
+| [mcp-guard](https://github.com/aidless/mcp-guard) | 只读复核两份工具清单，分别发现 1 项新增、移除与改变 | 变更的恶意性 |
 | [tmaudit](https://github.com/aidless/tmaudit) | 论文审计：272 passed · C1–C11（含正文/表格数字一致性） | 论文必过审 |
-| [eval-verdict-rules](https://github.com/aidless/eval-verdict-rules) | 判决复算：selftest 38 passed，ci_check 10/10 fixtures | 生产部署结论 |
+| [eval-gate](https://github.com/aidless/eval-gate) | 固定样例 480 题，422 → 387，35 题退步，判定 BLOCK | 生产部署结论 |
 | [judge-anchor](https://github.com/aidless/judge-anchor) | 裁判校准：锚点 TPR 1.0 / FPR 0.0（n=20），8 passed | 大样本外推；agreement 即正确 |
 
 早期证据线 [agent-platform](https://github.com/aidless/agent-platform)、[llm-lab](https://github.com/aidless/llm-lab)、[study-buddy](https://github.com/aidless/study-buddy) 保留在页面“更多实验”区，数字与边界不变，不再占首屏。
@@ -92,7 +92,7 @@ python3 tools/check_site.py    # 3 行 PASS（site contract / zero-JS-CDN / llm-
 本仓库无 pytest 套件——`tools/check_site.py` 是唯一的自动验证入口（零依赖、
 确定性、可离线跑）。它断言：
 
-- **site contract**：3 张旗舰卡、4 行证据、全部本地资源、边界声明存在。
+- **site contract**：6 张旗舰卡、3 张早期应用卡、全部本地资源、边界声明存在。
 - **zero JS/CDN**：零 `<script>`、零外部资源、响应式/打印/减少动效 CSS 契约。
 - **llm-lab evidence**：报告中 5/5 PASS、成本 $0.000000、5 个可见报告徽章。
 
@@ -107,7 +107,7 @@ automated verification entry point (zero-dependency, deterministic, offline-runn
 
 ## 证明什么 / 不证明什么
 
-**证明：** 站点按静态契约构建，检查器在本地通过；三张旗舰卡与证据数字存在；
+**证明：** 站点按静态契约构建，检查器在本地通过；六张旗舰卡与证据数字存在；
 零外部依赖与零 JS 的静态契约成立；llm-lab 离线报告的 5 个 PASS 标记可见。
 
 **不证明：** 任何真实用户留存（study-buddy 当前真实用户为 **0**，48 小时回访
@@ -123,7 +123,7 @@ python3 tools/check_site.py    # 3 行 PASS
 python3 -m http.server 8020 -d site   # 浏览器验收：http://127.0.0.1:8020/
 ```
 
-`3` 张旗舰卡、`4` 行证据、`5/5` PASS、`$0.000000` 成本均来自
+`6` 张旗舰卡、`3` 张早期应用卡、`5/5` PASS、`$0.000000` 成本均来自
 `tools/check_site.py` 对当前 `site/` 的实际断言输出，可在此树复算。
 
 ## 图片与证据
@@ -179,7 +179,7 @@ quality numbers here are demo artifacts, not production measurements.
 
 | axis | 条数 | 测什么 |
 |---|---|---|
-| `contract/counts` | 3 | 元素 id 齐备、3 张旗舰卡、3 张预览图 |
+| `contract/counts` | 3 | 元素 id 齐备、6 张旗舰卡、3 张预览图 |
 | `contract/text` | 3 | 必需文案齐备、杜绝过期四 Demo 文案、4 条 FAQ |
 | `resources/local` | 3 | 本地资源存在、越出 `site/` 的路径被拒、外链不误判 |
 | `evidence/json` | 3 | `llm-lab-result.json` 的 steps / tokens / cost |

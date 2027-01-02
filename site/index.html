@@ -7,11 +7,11 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI Systems Portfolio">
   <meta property="og:title" content="AI 应用工程作品集 · Agent / Evaluation / Product">
-  <meta property="og:description" content="六个旗舰仓库，一条 Agent 可靠性主线：运行时、输出、工具、论文、判决、裁判；每个数字可复算，每条都写清证明什么、不证明什么。">
+  <meta property="og:description" content="刘泽文的 AI 工程作品集。用 480 道配对样本复核一次回归，继续追踪工具定义和 Agent 执行记录。">
   <meta property="og:url" content="https://aidless.github.io/portfolio-site/">
   <meta property="og:image" content="https://aidless.github.io/portfolio-site/assets/agent-platform.webp">
   <link rel="canonical" href="https://aidless.github.io/portfolio-site/">
-  <meta name="description" content="六个旗舰仓库：agent-harness、auditable-llm-eval、mcp-guard、tmaudit、eval-verdict-rules、judge-anchor。每个数字都有复算命令与明确边界。">
+  <meta name="description" content="六个旗舰仓库，聚焦大模型评测与 Agent 可靠性。提供离线演示、复现命令、逐题归因和适用边界。">
   <meta name="theme-color" content="#f1ecdf">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
@@ -38,86 +38,72 @@
     <section class="hero">
       <div class="hero-grid">
         <div class="hero-aside reveal">
-          <p class="eyebrow">2026 · AI APPLICATION ENGINEERING</p>
-          <p class="issue">ISSUE 02<br>AGENT RELIABILITY</p>
+          <p class="eyebrow">刘泽文 · AI ENGINEERING</p>
+          <p class="issue">ISSUE 03<br>AGENT RELIABILITY</p>
         </div>
 
         <div class="hero-main">
-          <h1 class="reveal delay-1">
-            把系统做成<span class="accent">可运行</span>，<br>
-            也把边界写成<span class="underline">证据</span>。
-          </h1>
-          <p class="hero-lede reveal delay-2">
-            六个旗舰仓库，不是 212 个仓库的功能清单：
-            运行时、输出面、工具面、论文面、判决面、裁判面各一仓，
-            主线只有一句——<strong>让 Agent 的每个数字都可复算</strong>。
-            每个入口都有复算命令、真实失败路径，以及它<strong>不证明什么</strong>；
-            旧三线证据保留在下方“更多实验”区，不再占首屏。
-          </p>
+          <h1 class="reveal delay-1">模型退步了，<br>是哪<span class="accent"> 35 道题</span>？</h1>
+          <p class="hero-lede reveal delay-2">我是刘泽文，做大模型评测和 Agent 可靠性工具。在一组离线样例里，同样的 480 道题，修改提示词后少答对了 35 道。<strong>这次改动应该上线吗？</strong></p>
           <div class="hero-actions reveal delay-3">
-            <a class="button button-ink" href="#work">按 3 分钟路径阅读</a>
-            <a class="text-link" href="#boundaries">先看边界 <span>↓</span></a>
+            <a class="button button-ink" href="#regression">复核这次回归 ↓</a>
+            <a class="text-link" href="#work">浏览六个项目 <span>↓</span></a>
           </div>
         </div>
 
-        <aside class="hero-ticket reveal delay-2" aria-label="作品集摘要">
-          <p class="ticket-label">AUDIT CARD / 2026-12-12</p>
+        <aside class="hero-ticket reveal delay-2" aria-label="固定样例的回归判定">
+          <p class="ticket-label">EVAL-GATE / P2 · OFFLINE</p>
           <dl>
-            <div>
-              <dt>旗舰仓库</dt>
-              <dd>06</dd>
-            </div>
-            <div>
-              <dt>技术补充</dt>
-              <dd>01</dd>
-            </div>
-            <div>
-              <dt>真实用户</dt>
-              <dd class="ticket-warn">00</dd>
-            </div>
-            <div>
-              <dt>生产 / SLO 声明</dt>
-              <dd>NONE</dd>
-            </div>
+            <div><dt>基线</dt><dd>422 / 480</dd></div>
+            <div><dt>候选</dt><dd>387 / 480</dd></div>
+            <div><dt>通过率变化</dt><dd>−7.29 pp</dd></div>
+            <div><dt>判定</dt><dd class="ticket-warn">BLOCK</dd></div>
           </dl>
-          <p class="ticket-note">
-            六旗舰的数字全部来自 2026-12-12 在各自仓库复跑的测试与命令。
-            “消费级”只对 study-buddy（下方更多实验区）使用；
-            真实用户验证尚未开始，页面不会把合成 Demo 写成留存或增长。
-          </p>
+          <p class="ticket-note">允许下降 3 个百分点。配对差值的 95% 置信区间为 −8.75 至 −5.83 个百分点，整个区间都超过容忍范围。</p>
         </aside>
       </div>
 
-      <div class="read-strip reveal delay-4">
-        <p class="strip-title">90 秒阅读路径</p>
+      <div class="read-strip reveal delay-4" id="regression">
+        <p class="strip-title">90 秒复核路径</p>
         <ol>
-          <li><span>01</span>先看一条失败路径，而不是成功截图。</li>
-          <li><span>02</span>再沿着指标找到 JSON、SQLite 或审计链。</li>
-          <li><span>03</span>最后读边界，判断这条证据能支撑什么岗位。</li>
+          <li><span>01</span><a href="#eval-gate">逐题比较，定位回归</a></li>
+          <li><span>02</span><a href="#mcp-guard">核对工具清单的变化</a></li>
+          <li><span>03</span><a href="#agent-harness">重放文件修复过程</a></li>
         </ol>
       </div>
+      <section class="walkthrough" aria-label="复现步骤">
+        <h2>复现命令与第一条失败记录</h2>
+        <p>在 Python 3.10 或更高版本中运行。克隆需要网络，样例只读取本地数据，无需模型密钥。</p>
+        <pre><code>git clone --depth 1 https://github.com/aidless/eval-gate.git
+cd eval-gate
+python3 -m eval_gate.cli quickstart
+python3 -m eval_gate.cli verify --run-dir eval-gate-runs/quickstart/p2_regression
+python3 -m eval_gate.changes eval-gate-runs/quickstart/p2_regression</code></pre>
+        <p>查看 <code>regressed_ids</code> 的第一项 <code>F03-005</code>，再到同一目录的 <code>attribution.md</code> 找到这道物流题。回答提到了发货时间，却没有提供完整信息。35 道题从对变错，0 道从错变对。这里复核的是固定样例，线上效果仍需另测。</p>
+        <p class="eyebrow">生产 / SLO 声明 · NONE</p>
+      </section>
     </section>
 
     <section class="section work-section" id="work">
       <div class="section-heading section-heading-wide reveal">
         <p class="eyebrow">SELECTED WORK / 六个旗舰仓库</p>
-        <h2>不是一个“AI 万能工程师”，<br>是六个可复算的数字。</h2>
+        <h2>从模型评测到工具调用</h2>
+      </div>
       <div class="flagship-grid">
-        <article class="project flagship-card reveal">
-          <p class="flagship-role">RUNTIME / 运行时</p>
-          <h3>agent-harness</h3>
-          <p class="flagship-claim">极简工具调用运行时：bench 记录缓存命中，
-          context 可选 burn 策略（默认关，“省 token”未在任务上测分前不宣称）。</p>
-          <p class="flagship-number">129 passed</p>
-          <p class="flagship-boundary">边界：测的是机制与计量；burn 的任务分数对照未跑完之前，只作实验开关。</p>
-          <p class="flagship-cmd"><code>python3 -m pytest -q</code></p>
+        <article id="eval-gate" class="project flagship-card reveal">
+          <p class="flagship-role">REGRESSION / 模型回归</p>
+          <h3>eval-gate</h3>
+          <p class="flagship-claim">把两次评测按题目 ID 对齐，分别列出退步和恢复的答案。重复 ID 或题集不一致时停止比较。</p>
+          <p class="flagship-number">35 道退步 · 0 道恢复 · BLOCK</p>
+          <p class="flagship-boundary">固定样例用于复核判定逻辑，不能推断线上质量。</p>
+          <p class="flagship-cmd"><code>python3 -m eval_gate.cli quickstart</code></p>
           <div class="project-links">
-            <a href="https://github.com/aidless/agent-harness" target="_blank" rel="noreferrer">源码 ↗</a>
-            <a href="https://github.com/aidless/agent-harness/actions/workflows/tests.yml" target="_blank" rel="noreferrer">CI ↗</a>
+            <a href="https://github.com/aidless/eval-gate#readme" target="_blank" rel="noreferrer">复现说明 ↗</a>
+            <a href="https://github.com/aidless/eval-gate/actions" target="_blank" rel="noreferrer">CI ↗</a>
           </div>
         </article>
 
-        <article class="project flagship-card reveal">
+        <article id="auditable-llm-eval" class="project flagship-card reveal">
           <p class="flagship-role">OUTPUT AUDIT / 输出面</p>
           <h3>auditable-llm-eval</h3>
           <p class="flagship-claim">同一批答案两个判官：朴素检查全绿，权威评分器给出真实分，
@@ -131,47 +117,33 @@
           </div>
         </article>
 
-        <article class="project flagship-card reveal">
-          <p class="flagship-role">TOOL SURFACE / 工具面</p>
+        <article id="mcp-guard" class="project flagship-card reveal">
+          <p class="flagship-role">TOOL CATALOG / 工具清单</p>
           <h3>mcp-guard</h3>
-          <p class="flagship-claim">MCP 配置安全扫描：工具描述投毒、安装脚本、权限放行与密钥落盘；
-          已被公开清单合并收录，PyPI 在售。</p>
-          <p class="flagship-number">PyPI 0.8.0 · 392/485 · 332 passed</p>
-          <p class="flagship-boundary">边界：收录与在售不等于下载采用；下载仍是突发形。</p>
-          <p class="flagship-cmd"><code>pip install mcp-guard-scan</code></p>
+          <p class="flagship-claim">离线比较已批准和当前两份清单。输出新增、移除和定义改变的工具名，保留原始审批文件。</p>
+          <p class="flagship-number">新增 1 · 移除 1 · 改变 1</p>
+          <p class="flagship-boundary">示例返回退出码 1，表示有变化。是否批准由维护者判断。</p>
+          <p class="flagship-cmd"><code>python3 -m guard.compare examples/catalog-approved.json examples/catalog-current.json</code></p>
           <div class="project-links">
-            <a href="https://pypi.org/project/mcp-guard-scan/" target="_blank" rel="noreferrer">PyPI ↗</a>
-            <a href="https://github.com/aidless/mcp-guard" target="_blank" rel="noreferrer">源码 ↗</a>
+            <a href="https://github.com/aidless/mcp-guard#readme" target="_blank" rel="noreferrer">复现说明 ↗</a>
+            <a href="https://github.com/aidless/mcp-guard/actions" target="_blank" rel="noreferrer">CI ↗</a>
           </div>
         </article>
 
-        <article class="project flagship-card reveal">
-          <p class="flagship-role">PAPER AUDIT / 论文面</p>
-          <h3>tmaudit</h3>
-          <p class="flagship-claim">配置驱动的论文审计 + LaTeX 编译管线，C1–C11 逐项可失败；
-          C11 专查正文与图注、表格打架的数字。</p>
-          <p class="flagship-number">272 passed · 3 skipped</p>
-          <p class="flagship-boundary">边界：静态检查降低可避免的拒稿理由，不保证过审。</p>
-          <p class="flagship-cmd"><code>tmaudit verify --paper-dir &lt;paper-dir&gt;</code></p>
+        <article id="agent-harness" class="project flagship-card reveal">
+          <p class="flagship-role">TOOL TRACE / 调用记录</p>
+          <h3>agent-harness</h3>
+          <p class="flagship-claim">从文件读取开始，修正示例中的加法错误，再由独立进程复测。示例在临时目录工作，原文件保持不变。</p>
+          <p class="flagship-number">4 轮回复 · 3 次工具调用 · 3 项测试通过</p>
+          <p class="flagship-boundary">模拟端点给出固定回复，只验证工具循环。先按 README 安装测试依赖。</p>
+          <p class="flagship-cmd"><code>python3 examples/scripted_demo.py</code></p>
           <div class="project-links">
-            <a href="https://github.com/aidless/tmaudit" target="_blank" rel="noreferrer">源码 ↗</a>
+            <a href="https://github.com/aidless/agent-harness#readme" target="_blank" rel="noreferrer">复现说明 ↗</a>
+            <a href="https://github.com/aidless/agent-harness/actions" target="_blank" rel="noreferrer">CI ↗</a>
           </div>
         </article>
 
-        <article class="project flagship-card reveal">
-          <p class="flagship-role">VERDICT / 判决面</p>
-          <h3>eval-verdict-rules</h3>
-          <p class="flagship-claim">GitHub Action 从 run 目录重算判决：规则文件即判决；
-          身份字段缺失或证据哈希对不上直接 NOT_ASSESSED。</p>
-          <p class="flagship-number">selftest 38 passed · ci_check 10/10</p>
-          <p class="flagship-boundary">边界：判定本地夹具的判决逻辑，不冒充生产部署结论。</p>
-          <p class="flagship-cmd"><code>python3 action/selftest.py</code></p>
-          <div class="project-links">
-            <a href="https://github.com/aidless/eval-verdict-rules" target="_blank" rel="noreferrer">源码 ↗</a>
-          </div>
-        </article>
-
-        <article class="project flagship-card reveal">
+        <article id="judge-anchor" class="project flagship-card reveal">
           <p class="flagship-role">JUDGE CALIBRATION / 裁判面</p>
           <h3>judge-anchor</h3>
           <p class="flagship-claim">用有标准答案的锚点题量 judge 的 FPR/FNR（带 Wilson CI），
@@ -183,16 +155,26 @@
             <a href="https://github.com/aidless/judge-anchor" target="_blank" rel="noreferrer">源码 ↗</a>
           </div>
         </article>
+
+        <article id="tmaudit" class="project flagship-card reveal">
+          <p class="flagship-role">PAPER AUDIT / 论文面</p>
+          <h3>tmaudit</h3>
+          <p class="flagship-claim">配置驱动的论文审计 + LaTeX 编译管线，C1–C11 逐项可失败；
+          C11 专查正文与图注、表格打架的数字。</p>
+          <p class="flagship-number">272 passed · 3 skipped</p>
+          <p class="flagship-boundary">边界：静态检查降低可避免的拒稿理由，不保证过审。</p>
+          <p class="flagship-cmd"><code>tmaudit verify --paper-dir &lt;paper-dir&gt;</code></p>
+          <div class="project-links">
+            <a href="https://github.com/aidless/tmaudit" target="_blank" rel="noreferrer">源码 ↗</a>
+          </div>
+        </article>
       </div>
     </section>
 
     <section class="section more-section" id="more">
       <div class="section-heading section-heading-wide reveal">
         <p class="eyebrow">MORE EXPERIMENTS / 早期证据线</p>
-        <h2>旧三线保留，<br>但不再占主线。</h2>
-      </div>
-
-
+        <h2>更多应用与实验</h2>
       </div>
 
       <article class="project project-agent reveal">
@@ -410,7 +392,7 @@
       </div>
       <p>
         LLM 首 token 延迟（TTFT）测量与门禁：流式计时、百分位统计、预算闸门。
-        PyPI 在售版本 <strong>ttftkit 0.6.0</strong>，<code>ttftkit demo</code> 离线一条命令
+        PyPI 历史版本 <strong>ttftkit 0.6.0</strong>，<code>ttftkit demo</code> 离线一条命令
         跑完计时与门禁全流程（桩延迟全程标注）；另有 GitHub Action 入口。
         0.6.0 新增开环负载（<code>--arrival-rate</code> 泊松到达）：同一串行桩端点上
         闭环 TTFT p95 406ms、开环 1644ms——差额全是闭环测不出的排队。
@@ -427,7 +409,7 @@
       <div class="section-heading reveal">
         <p class="eyebrow">EVIDENCE LEDGER / 证据账本</p>
         <h2>数字从哪里来，失败在哪里，<br>一眼能追到。</h2>
-        <p class="section-note">六旗舰数字核验于 2026-12-12（各自仓库的测试套件与复算命令），mcp-guard/ttftkit 分发数字更新核验于 2026-12-16；旧三线数字核验于 2026-10-27；ttftkit 分发证据核验于 2026-12-11。公开站状态与本地新改动分开表述。</p>
+        <p class="section-note">2027-01-02 复核了 eval-gate、mcp-guard 和 agent-harness 的离线演示。其余旗舰数据保留 2026-12-12 的记录，早期应用数据来自 2026-10-27，ttftkit 来自 2026-12 的分发核验。</p>
       </div>
 
       <div class="ledger reveal" role="table" aria-label="项目证据账本">
@@ -439,9 +421,9 @@
         </div>
         <div class="ledger-row" role="row">
           <strong role="cell">agent-harness</strong>
-          <span role="cell" data-label="已运行">pytest（main）</span>
-          <span role="cell" class="pass" data-label="结果">129 passed</span>
-          <span role="cell" data-label="不能推出">burn 已验证省 token（默认关，分数未测）</span>
+          <span role="cell" data-label="已运行">scripted_demo.py</span>
+          <span role="cell" class="pass" data-label="结果">3 次工具调用 · 3 项独立测试通过</span>
+          <span role="cell" data-label="不能推出">真实模型修复能力</span>
         </div>
         <div class="ledger-row" role="row">
           <strong role="cell">auditable-llm-eval</strong>
@@ -456,10 +438,10 @@
           <span role="cell" data-label="不能推出">论文必过审</span>
         </div>
         <div class="ledger-row" role="row">
-          <strong role="cell">eval-verdict-rules</strong>
-          <span role="cell" data-label="已运行">selftest + ci_check</span>
-          <span role="cell" class="pass" data-label="结果">38 passed · 10/10 fixtures</span>
-          <span role="cell" data-label="不能推出">生产部署结论</span>
+          <strong role="cell">eval-gate</strong>
+          <span role="cell" data-label="已运行">quickstart + verify + changes</span>
+          <span role="cell" class="pass" data-label="结果">422 → 387 / 480 · BLOCK</span>
+          <span role="cell" data-label="不能推出">生产环境的质量变化</span>
         </div>
         <div class="ledger-row" role="row">
           <strong role="cell">judge-anchor</strong>
@@ -493,9 +475,9 @@
         </div>
         <div class="ledger-row" role="row">
           <strong role="cell">mcp-guard</strong>
-          <span role="cell" data-label="已运行">PyPI 全新 venv + 文本审计 + 离线基准</span>
-          <span role="cell" class="pass" data-label="结果">332 passed · PyPI 0.8.0 · MCPTox 392/485 · 真实语料 249 工具 0 误报</span>
-          <span role="cell" data-label="不能推出">持续下载采用、真实用户留存</span>
+          <span role="cell" data-label="已运行">guard.compare · 两份示例清单</span>
+          <span role="cell" class="pass" data-label="结果">各有 1 项新增、移除与改变</span>
+          <span role="cell" data-label="不能推出">变更存在恶意或实际采用率</span>
         </div>
         <div class="ledger-row" role="row">
           <strong role="cell">ttftkit</strong>
@@ -561,12 +543,12 @@
       </div>
       <div class="qa-list">
         <details class="reveal">
-          <summary>为什么 212 个仓库只保留 6 个旗舰？</summary>
-          <p>面试官不是在数仓库，而是在判断能否把问题、工程、证据和边界讲闭环。六个旗舰各占 Agent 可靠性的一面（运行时、输出、工具、论文、判决、裁判），每个数字都能用卡片上的命令复算；其余仓库是实验与研究背景，堆量只会把主线稀释。</p>
+          <summary>如何选择第一个项目？</summary>
+          <p>想判断版本能否发布，先试 eval-gate。需要核对工具变化，先看 mcp-guard。调试多步任务，从 agent-harness 的独立测试开始。</p>
         </details>
         <details class="reveal">
           <summary>哪个项目最能代表你？</summary>
-          <p>agent-harness 代表运行时与计量；auditable-llm-eval 代表输出审计；mcp-guard 代表工具面安全；tmaudit 代表论文数字审计；eval-verdict-rules 代表判决复算；judge-anchor 代表裁判校准。旧三线在下方更多实验区。</p>
+          <p>agent-harness 代表运行时与计量；auditable-llm-eval 代表输出审计；mcp-guard 代表工具面安全；tmaudit 代表论文数字审计；eval-gate 负责回归判定；judge-anchor 代表裁判校准。旧三线在下方更多实验区。</p>
         </details>
         <details class="reveal">
           <summary>没有真实用户，为什么还放产品项目？</summary>
@@ -601,7 +583,7 @@
 
   <footer>
     <p><strong>AI Systems Portfolio</strong> · 零依赖静态页 · 无 CDN、无追踪脚本</p>
-    <p>Updated 2026-12-12 · Public deployments and local acceptance are labeled separately.</p>
+    <p>Updated 2027-01-02 · Public deployments and local acceptance are labeled separately.</p>
     <a href="#top">回到顶部 ↑</a>
   </footer>
 </body>
