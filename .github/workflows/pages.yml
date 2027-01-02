@@ -33,3 +33,26 @@ jobs:
         path: site
     - id: deployment
       uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+    - name: Verify the public HTML and stylesheet
+      env:
+        SITE_URL: ${{ steps.deployment.outputs.page_url }}
+      run: |
+        set -euo pipefail
+        : "${SITE_URL:?Missing Pages URL}"
+        for file in index.html style.css; do
+          url="${SITE_URL%/}/$file"
+          if [[ "$file" == index.html ]]; then url="${SITE_URL%/}/"; fi
+          for attempt in {1..10}; do
+            if curl --proto '=https' --fail --silent --show-error --location --max-time 15 \
+                --output "$RUNNER_TEMP/$file" "$url?rev=$GITHUB_SHA" &&
+                cmp -s "site/$file" "$RUNNER_TEMP/$file"; then
+              echo "Verified deployed $file at $GITHUB_SHA"
+              break
+            fi
+            if [[ "$attempt" == 10 ]]; then
+              echo "::error::Published $file does not match this commit"
+              exit 1
+            fi
+            sleep 10
+          done
+        done
