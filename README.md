@@ -206,3 +206,9 @@ make eval                            # run_cases + 既有 pytest（4 passed）�
 ```
 
 改动源码或 `site/` 后，先跑 `python3 tools/check_site.py` 确认静态契约，再跑 `make eval`；若题库变红，按上面 axis 汇总定位到具体 case，其 `verify` 字段就是可单独复跑的最小代码。
+
+## 历史页面的证据核对
+
+[2026 年 11 月 16 日的证据清单](evidence/sources.json)记录了当时的 22 条引文和对应的上游提交。为保留旧记录，检查器读取 [旧版页面文本](evidence/portfolio-2026-11-16.html.txt)，不读取当前页面作为这些历史数字的依据。存档省略了联系方式，不随 Pages 发布。
+
+运行 `make check` 会分别检查现有站点结构和历史引文。运行 `make eval` 可复测验收题库。历史核对不重跑上游实验，也不证明当前项目的测试数量或访问量。
